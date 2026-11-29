@@ -10,7 +10,7 @@ public class BioskopWithScanner21 {
 
 
          while (true) {
-            System.out.println("\n=== MENU BIOSKOP ===");
+            System.out.println(" MENU BIOSKOP ");
             System.out.println("1. Input data penonton");
             System.out.println("2. Tampilkan daftar penonton");
             System.out.println("3. Exit");
