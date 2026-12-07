@@ -1,0 +1,62 @@
+import java.util.Scanner;
+
+public class Tugas {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        int jumlahResponden = 10;
+        int jumlahPertanyaan = 6;
+        int[][] survei = new int[jumlahResponden][jumlahPertanyaan];
+
+        System.out.println("=== INPUT HASIL SURVEI (nilai 1-5) ===");
+        for (int i = 0; i < jumlahResponden; i++) {
+            System.out.println("Responden ke-" + (i + 1));
+            for (int j = 0; j < jumlahPertanyaan; j++) {
+                int nilai;
+                do {
+                    System.out.print("  Pertanyaan " + (j + 1) + ": ");
+                    nilai = sc.nextInt();
+                    if (nilai < 1 || nilai > 5) {
+                        System.out.println("  Nilai harus 1-5, silakan ulangi!");
+                    }
+                } while (nilai < 1 || nilai > 5);
+                survei[i][j] = nilai;
+            }
+        }
+
+        System.out.println();
+        System.out.println("=== RATA-RATA SETIAP RESPONDEN ===");
+        for (int i = 0; i < jumlahResponden; i++) {
+            int jumlah = 0;
+            for (int j = 0; j < jumlahPertanyaan; j++) {
+                jumlah += survei[i][j];
+            }
+            double rata = (double) jumlah / jumlahPertanyaan;
+            System.out.println("Responden ke-" + (i + 1) + " : " + rata);
+        }
+
+        System.out.println();
+        System.out.println("=== RATA-RATA SETIAP PERTANYAAN ===");
+        for (int j = 0; j < jumlahPertanyaan; j++) {
+            int jumlah = 0;
+            for (int i = 0; i < jumlahResponden; i++) {
+                jumlah += survei[i][j];
+            }
+            double rata = (double) jumlah / jumlahResponden;
+            System.out.println("Pertanyaan " + (j + 1) + " : " + rata);
+        }
+
+        int total = 0;
+        for (int i = 0; i < jumlahResponden; i++) {
+            for (int j = 0; j < jumlahPertanyaan; j++) {
+                total += survei[i][j];
+            }
+        }
+        double rataTotal = (double) total / (jumlahResponden * jumlahPertanyaan);
+        System.out.println();
+        System.out.println("=== RATA-RATA KESELURUHAN ===");
+        System.out.println("Rata-rata keseluruhan : " + rataTotal);
+
+        sc.close();
+    }
+}
